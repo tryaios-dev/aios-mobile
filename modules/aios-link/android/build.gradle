@@ -1,0 +1,40 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.tryaios.mobile'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.aioslink"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    consumerProguardFiles "proguard-rules.pro"
+    // Our source build of iroh-ffi exists for arm64 only (ADR 0023).
+    ndk { abiFilters "arm64-v8a" }
+  }
+  testOptions {
+    unitTests.returnDefaultValues = true
+  }
+}
+
+kotlin {
+  compilerOptions {
+    optIn.add("kotlin.ExperimentalUnsignedTypes")
+  }
+}
+
+dependencies {
+  // The generated iroh-ffi bindings (src/main/java/computer/iroh) call the native library
+  // through JNA. The AAR variant carries libjnidispatch.so for each ABI.
+  implementation "net.java.dev.jna:jna:5.17.0@aar"
+  implementation "androidx.biometric:biometric:1.1.0"
+  implementation "androidx.fragment:fragment-ktx:1.8.9"
+  implementation "androidx.core:core-ktx:1.18.0"
+
+  testImplementation 'junit:junit:4.13.2'
+  // The real org.json for JVM unit tests (android.jar has only stubs).
+  testImplementation 'org.json:json:20240303'
+}
